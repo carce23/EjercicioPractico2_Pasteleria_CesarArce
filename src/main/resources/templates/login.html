@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+    <head th:replace="~{general/fragmentos :: head}"></head>
+
+    <body>
+
+        <header th:replace="~{general/fragmentos :: header}"></header>
+
+        <main class="container py-4">
+
+            <section class="row justify-content-center">
+
+                <div class="col-md-6 col-lg-5">
+
+                    <div class="card shadow-sm">
+
+                        <div class="card-header bg-danger-subtle">
+
+                            <h1 class="h4 mb-0">[[#{login.login}]]</h1>
+
+                        </div>
+
+                        <div class="card-body">
+
+                            <p th:if="${param.error != null}"
+                               class="alert alert-danger">
+                                [[#{error.login}]]
+                            </p>
+
+                            <p th:if="${param.logout != null}"
+                               class="alert alert-success">
+                                [[#{login.logout}]]
+                            </p>
+
+                            <form th:action="@{/login}" method="post">
+
+                                <label class="form-label" for="username">
+                                    [[#{login.username}]]
+                                </label>
+
+                                <input class="form-control mb-3"
+                                       id="username" name="username"
+                                       autocomplete="username" required>
+
+                                <label class="form-label" for="password">
+                                    [[#{login.password}]]
+                                </label>
+
+                                <input class="form-control mb-3"
+                                       id="password" name="password"
+                                       type="password"
+                                       autocomplete="current-password"
+                                       required>
+
+                                <button type="submit" class="btn btn-danger">
+                                    [[#{login.login}]]
+                                </button>
+
+                                <a class="btn btn-outline-secondary"
+                                   th:href="@{/registro/nuevo}">
+                                    [[#{accion.registrar}]]
+                                </a>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+        <section th:replace="~{general/fragmentos :: mostrarToast}"></section>
+
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+
+    </body>
+
+</html>

@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+    <body>
+
+        <section th:fragment="agregar" class="mb-3">
+
+            <button class="btn btn-danger" type="button"
+                    data-bs-toggle="modal"
+                    data-bs-target="#agregarRegistro">
+                [[#{postre.agregar}]]
+            </button>
+
+            <div class="modal fade" id="agregarRegistro" tabindex="-1"
+                 aria-labelledby="tituloAgregar"
+                 th:attr="data-abrir=${abrirAgregar == true}">
+
+                <div class="modal-dialog">
+                    <div class="modal-content">
+
+                        <div class="modal-header">
+
+                            <h2 class="modal-title fs-5" id="tituloAgregar">
+                                [[#{postre.agregar}]]
+                            </h2>
+
+                            <button type="button" class="btn-close"
+                                    data-bs-dismiss="modal"
+                                    th:aria-label="#{accion.cerrar}"></button>
+
+                        </div>
+
+                        <form th:action="@{/postres/guardar}"
+                              th:object="${postre}" method="post">
+
+                            <div class="modal-body">
+
+                                <div th:replace="~{postre/fragmentos :: campos}"></div>
+
+                            </div>
+
+                            <div class="modal-footer">
+
+                                <button type="button" class="btn btn-secondary"
+                                        data-bs-dismiss="modal">
+                                    [[#{accion.cerrar}]]
+                                </button>
+
+                                <button type="submit" class="btn btn-danger">
+                                    [[#{accion.guardar}]]
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <section th:fragment="listado">
+
+            <div class="card shadow-sm">
+
+                <div class="card-header bg-danger-subtle">
+                    <h1 class="h4 mb-0">[[#{postre.listado}]]</h1>
+                </div>
+
+                <div class="card-body">
+
+                    <p th:if="${postres.isEmpty()}">[[#{lista.vacia}]]</p>
+
+                    <div class="table-responsive"
+                         th:unless="${postres.isEmpty()}">
+
+                        <table class="table table-striped align-middle">
+
+                            <thead>
+
+                                <tr>
+                                    <th>[[#{postre.nombre}]]</th>
+                                    <th>[[#{postre.descripcion}]]</th>
+                                    <th>[[#{postre.categoria}]]</th>
+                                    <th>[[#{postre.precio}]]</th>
+                                    <th>[[#{postre.existencias}]]</th>
+                                    <th>[[#{postre.activo}]]</th>
+                                    <th>[[#{accion.opciones}]]</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                <tr th:each="fila : ${postres}">
+
+                                    <td th:text="${fila.nombre}"></td>
+                                    <td th:text="${fila.descripcion}"></td>
+                                    <td th:text="${fila.categoriaPostre.nombre}"></td>
+                                    <td th:text="${fila.precio}"></td>
+                                    <td th:text="${fila.existencias}"></td>
+                                    <td th:text="${fila.activo} ? #{texto.si} : #{texto.no}"></td>
+
+                                    <td>
+
+                                        <a class="btn btn-outline-primary btn-sm"
+                                           th:href="@{/postres/modificar/{id}(id=${fila.idPostre})}">
+                                            [[#{accion.actualizar}]]
+                                        </a>
+
+                                        <button type="button"
+                                                class="btn btn-outline-danger btn-sm"
+                                                data-bs-toggle="modal"
+                                                data-bs-target="#confirmarEliminacion"
+                                                th:data-bs-id="${fila.idPostre}"
+                                                th:data-bs-nombre="${fila.nombre}">
+                                            [[#{accion.eliminar}]]
+                                        </button>
+
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <p class="mb-0">
+                        [[#{postre.total}]]:
+                        <strong th:text="${totalPostres}"></strong>
+                    </p>
+
+                </div>
+            </div>
+
+        </section>
+
+        <section th:fragment="editar">
+
+            <div class="card mx-auto">
+
+                <div class="card-header bg-danger-subtle">
+                    <h1 class="h4 mb-0">[[#{accion.actualizar}]]</h1>
+                </div>
+
+                <div class="card-body">
+
+                    <form th:action="@{/postres/guardar}"
+                          th:object="${postre}" method="post">
+
+                        <div th:replace="~{postre/fragmentos :: campos}"></div>
+
+                        <a class="btn btn-secondary"
+                           th:href="@{/postres/listado}">
+                            [[#{accion.regresar}]]
+                        </a>
+
+                        <button type="submit" class="btn btn-danger">
+                            [[#{accion.guardar}]]
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section th:fragment="confirmarEliminar">
+
+            <div class="modal fade" id="confirmarEliminacion"
+                 tabindex="-1" aria-labelledby="tituloEliminar">
+
+                <div class="modal-dialog">
+                    <div class="modal-content">
+
+                        <div class="modal-header">
+
+                            <h2 class="modal-title fs-5" id="tituloEliminar">
+                                [[#{accion.confirmar}]]
+                            </h2>
+
+                            <button type="button" class="btn-close"
+                                    data-bs-dismiss="modal"
+                                    th:aria-label="#{accion.cerrar}"></button>
+
+                        </div>
+
+                        <form th:action="@{/postres/eliminar}" method="post">
+
+                            <input type="hidden" name="idPostre"
+                                   id="registroEliminar">
+
+                            <div class="modal-body">
+
+                                <p>
+                                    [[#{accion.confirmar.texto1}]]
+                                    <strong id="nombreEliminar"></strong>?
+                                </p>
+
+                                <p>[[#{accion.confirmar.texto2}]]</p>
+
+                            </div>
+
+                            <div class="modal-footer">
+
+                                <button type="button" class="btn btn-secondary"
+                                        data-bs-dismiss="modal">
+                                    [[#{accion.cerrar}]]
+                                </button>
+
+                                <button type="submit" class="btn btn-danger">
+                                    [[#{accion.eliminar}]]
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <div th:fragment="campos">
+
+            <input type="hidden" th:field="*{idPostre}">
+
+            <div th:if="${#fields.hasAnyErrors()}" class="alert alert-danger">
+                <p class="mb-0" th:each="detalle : ${#fields.allErrors()}"
+                   th:text="${detalle}"></p>
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label" for="nombre">
+                    [[#{postre.nombre}]]
+                </label>
+
+                <input class="form-control" th:field="*{nombre}"
+                       maxlength="60" required>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label" for="descripcion">
+                    [[#{postre.descripcion}]]
+                </label>
+
+                <textarea class="form-control"
+                          th:field="*{descripcion}"
+                          maxlength="200"></textarea>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label" for="idCategoria">
+                    [[#{postre.categoria}]]
+                </label>
+
+                <select class="form-select" name="idCategoria"
+                        id="idCategoria" required>
+
+                    <option value="">[[#{postre.categoria.seleccionar}]]</option>
+
+                    <option th:each="categoria : ${categorias}"
+                            th:value="${categoria.idCategoria}"
+                            th:text="${categoria.nombre}"
+                            th:selected="${categoria.idCategoria == idCategoria}">
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label" for="precio">
+                    [[#{postre.precio}]]
+                </label>
+
+                <input class="form-control" type="number"
+                       th:field="*{precio}" min="0.01"
+                       max="99999999.99" step="0.01" required>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label" for="existencias">
+                    [[#{postre.existencias}]]
+                </label>
+
+                <input class="form-control" type="number"
+                       th:field="*{existencias}" min="0" step="1" required>
+
+            </div>
+
+            <div class="form-check mb-3">
+
+                <input class="form-check-input" type="checkbox"
+                       th:field="*{activo}">
+
+                <label class="form-check-label" for="activo1">
+                    [[#{postre.activo}]]
+                </label>
+
+            </div>
+
+        </div>
+
+        <section th:fragment="catalogo">
+
+            <h1 class="mb-4">[[#{plantilla.catalogo}]]</h1>
+
+            <p th:if="${postres.isEmpty()}">[[#{lista.vacia}]]</p>
+
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
+
+                <div class="col" th:each="fila : ${postres}">
+
+                    <div class="card h-100 border-danger-subtle shadow-sm">
+
+                        <div class="card-body">
+
+                            <h2 class="h5 card-title" th:text="${fila.nombre}"></h2>
+
+                            <p class="text-secondary"
+                               th:text="${fila.categoriaPostre.nombre}"></p>
+
+                            <p th:text="${fila.descripcion}"></p>
+
+                            <p class="fw-bold text-danger-emphasis">
+                                ₡ <span th:text="${fila.precio}"></span>
+                            </p>
+
+                            <p>
+                                [[#{postre.existencias}]]:
+                                <span th:text="${fila.existencias}"></span>
+                            </p>
+
+                            <form sec:authorize="hasRole('CLIENTE')"
+                                  th:action="@{/carrito/agregar}" method="post">
+
+                                <input type="hidden" name="idPostre"
+                                       th:value="${fila.idPostre}">
+
+                                <button type="submit" class="btn btn-danger"
+                                        th:disabled="${fila.existencias <= 0}">
+                                    [[#{carrito.agregar}]]
+                                </button>
+
+                            </form>
+
+                            <a sec:authorize="isAnonymous()"
+                               class="btn btn-outline-danger"
+                               th:href="@{/login}">
+                                [[#{login.login}]]
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </body>
+
+</html>

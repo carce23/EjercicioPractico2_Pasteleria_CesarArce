@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+    <body>
+
+        <section th:fragment="listado">
+
+            <h1>[[#{pedido.listado}]]</h1>
+
+            <p th:if="${pedidos.isEmpty()}">[[#{lista.vacia}]]</p>
+
+            <div class="table-responsive"
+                 th:unless="${pedidos.isEmpty()}">
+
+                <table class="table table-striped align-middle">
+
+                    <thead>
+
+                        <tr>
+                            <th>[[#{pedido.numero}]]</th>
+                            <th>[[#{pedido.fecha}]]</th>
+                            <th>[[#{pedido.estado}]]</th>
+                            <th>[[#{carrito.total}]]</th>
+                            <th>[[#{accion.opciones}]]</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr th:each="fila : ${pedidos}">
+
+                            <td th:text="${fila.idPedido}"></td>
+                            <td th:text="${fila.fecha}"></td>
+                            <td th:text="${fila.estado}"></td>
+                            <td th:text="${fila.total}"></td>
+
+                            <td>
+
+                                <a class="btn btn-outline-danger btn-sm"
+                                   th:href="@{/pedidos/mis-pedidos(idPedido=${fila.idPedido})}">
+                                    [[#{pedido.detalles}]]
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <section th:fragment="detalle" class="card shadow-sm">
+
+            <div class="card-header bg-danger-subtle">
+
+                <h1 class="h4 mb-0">[[#{pedido.detalles}]]</h1>
+
+            </div>
+
+            <div class="card-body">
+
+                <p>
+                    [[#{pedido.numero}]]:
+                    <strong th:text="${pedido.idPedido}"></strong>
+                </p>
+
+                <p>
+                    [[#{pedido.fecha}]]:
+                    <span th:text="${pedido.fecha}"></span>
+                </p>
+
+                <p>
+                    [[#{pedido.estado}]]:
+                    <span th:text="${pedido.estado}"></span>
+                </p>
+
+                <div class="table-responsive">
+
+                    <table class="table table-striped">
+
+                        <thead>
+
+                            <tr>
+                                <th>[[#{postre.nombre}]]</th>
+                                <th>[[#{pedido.precioHistorico}]]</th>
+                                <th>[[#{carrito.cantidad}]]</th>
+                                <th>[[#{carrito.subtotal}]]</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <tr th:each="fila : ${pedido.detalles}">
+
+                                <td th:text="${fila.postre.nombre}"></td>
+
+                                <td th:text="${fila.precioHistorico}"></td>
+
+                                <td th:text="${fila.cantidad}"></td>
+
+                                <td th:text="${fila.precioHistorico * fila.cantidad}"></td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <dl class="row">
+
+                    <dt class="col-6">[[#{carrito.subtotal}]]</dt>
+                    <dd class="col-6" th:text="${pedido.subtotal}"></dd>
+
+                    <dt class="col-6">[[#{carrito.impuesto}]]</dt>
+                    <dd class="col-6" th:text="${pedido.impuesto}"></dd>
+
+                    <dt class="col-6">[[#{carrito.envio}]]</dt>
+                    <dd class="col-6" th:text="${pedido.envio}"></dd>
+
+                    <dt class="col-6">[[#{carrito.total}]]</dt>
+                    <dd class="col-6 fw-bold" th:text="${pedido.total}"></dd>
+
+                </dl>
+
+                <a class="btn btn-secondary"
+                   th:href="@{/pedidos/mis-pedidos}">
+                    [[#{accion.regresar}]]
+                </a>
+
+            </div>
+
+        </section>
+
+    </body>
+
+</html>

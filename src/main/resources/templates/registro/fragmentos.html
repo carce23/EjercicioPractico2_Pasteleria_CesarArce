@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+    <body>
+
+        <section th:fragment="formulario" class="row justify-content-center">
+
+            <div class="col-md-8 col-lg-6">
+
+                <div class="card shadow-sm">
+
+                    <div class="card-header bg-danger-subtle">
+                        <h1 class="h4 mb-0">[[#{registro.nuevo}]]</h1>
+                    </div>
+
+                    <div class="card-body">
+
+                        <form th:action="@{/registro/guardar}"
+                              th:object="${usuario}" method="post">
+
+                            <div class="alert alert-danger"
+                                 th:if="${#fields.hasAnyErrors()}">
+
+                                <p class="mb-0"
+                                   th:each="detalle : ${#fields.allErrors()}"
+                                   th:text="${detalle}">
+                                </p>
+
+                            </div>
+
+                            <div class="mb-3">
+
+                                <label class="form-label" for="username">
+                                    [[#{usuario.username}]]
+                                </label>
+
+                                <input class="form-control"
+                                       th:field="*{username}"
+                                       maxlength="30" required>
+
+                            </div>
+
+                            <div class="mb-3">
+
+                                <label class="form-label" for="nombre">
+                                    [[#{usuario.nombre}]]
+                                </label>
+
+                                <input class="form-control"
+                                       th:field="*{nombre}"
+                                       maxlength="40" required>
+
+                            </div>
+
+                            <div class="mb-3">
+
+                                <label class="form-label" for="apellidos">
+                                    [[#{usuario.apellidos}]]
+                                </label>
+
+                                <input class="form-control"
+                                       th:field="*{apellidos}"
+                                       maxlength="60" required>
+
+                            </div>
+
+                            <div class="mb-3">
+
+                                <label class="form-label" for="correo">
+                                    [[#{usuario.correo}]]
+                                </label>
+
+                                <input class="form-control" type="email"
+                                       th:field="*{correo}"
+                                       maxlength="75" required>
+
+                            </div>
+
+                            <div class="mb-3">
+
+                                <label class="form-label" for="password">
+                                    [[#{usuario.password}]]
+                                </label>
+
+                                <input class="form-control" type="password"
+                                       id="password" name="password"
+                                       maxlength="72"
+                                       autocomplete="new-password" required>
+
+                            </div>
+
+                            <button class="btn btn-danger" type="submit">
+                                [[#{accion.registrar}]]
+                            </button>
+
+                            <a class="btn btn-secondary" th:href="@{/login}">
+                                [[#{accion.regresar}]]
+                            </a>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </body>
+
+</html>

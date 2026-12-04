@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+    <body>
+
+        <section th:fragment="derivada" class="card mb-4">
+
+            <div class="card-header bg-danger-subtle">
+                <h2 class="h5 mb-0">[[#{consultas.derivadas}]]</h2>
+            </div>
+
+            <div class="card-body">
+
+                <p>[[#{consultas.categoria}]]</p>
+
+                <form th:action="@{/consultas/postres}"
+                      method="get" class="row g-2 mb-3">
+
+                    <div class="col-md-8">
+
+                        <label for="idCategoria" class="form-label">
+                            [[#{postre.categoria}]]
+                        </label>
+
+                        <select id="idCategoria" name="idCategoria"
+                                class="form-select" required>
+
+                            <option value="">[[#{postre.categoria.seleccionar}]]</option>
+
+                            <option th:each="categoria : ${categorias}"
+                                    th:value="${categoria.idCategoria}"
+                                    th:text="${categoria.nombre}"
+                                    th:selected="${categoria.idCategoria == idCategoria}">
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-4 align-self-end">
+
+                        <button class="btn btn-danger" type="submit">
+                            [[#{accion.buscar}]]
+                        </button>
+
+                    </div>
+
+                </form>
+
+                <div th:if="${resultadoCategoria != null}">
+
+                    <div th:replace="~{consultas/fragmentos :: resultados(${resultadoCategoria})}">
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section th:fragment="jpql" class="card mb-4">
+
+            <div class="card-header bg-danger-subtle">
+                <h2 class="h5 mb-0">[[#{consultas.jpql}]]</h2>
+            </div>
+
+            <div class="card-body">
+
+                <p>[[#{consultas.precio}]]</p>
+
+                <form th:action="@{/consultas/postres}"
+                      method="get" class="row g-2 mb-3">
+
+                    <div class="col-md-4">
+
+                        <label for="precioInf" class="form-label">
+                            [[#{consultas.precio.inferior}]]
+                        </label>
+
+                        <input type="number" id="precioInf" name="precioInf"
+                               min="0" step="0.01" class="form-control"
+                               th:value="${precioInf}" required>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <label for="precioSup" class="form-label">
+                            [[#{consultas.precio.superior}]]
+                        </label>
+
+                        <input type="number" id="precioSup" name="precioSup"
+                               min="0" step="0.01" class="form-control"
+                               th:value="${precioSup}" required>
+
+                    </div>
+
+                    <div class="col-md-4 align-self-end">
+
+                        <button class="btn btn-danger" type="submit">
+                            [[#{accion.buscar}]]
+                        </button>
+
+                    </div>
+
+                </form>
+
+                <div th:if="${resultadoPrecio != null}">
+
+                    <div th:replace="~{consultas/fragmentos :: resultados(${resultadoPrecio})}">
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section th:fragment="resultados(filas)">
+
+            <p th:if="${filas.isEmpty()}">[[#{lista.vacia}]]</p>
+
+            <div class="table-responsive"
+                 th:unless="${filas.isEmpty()}">
+
+                <table class="table table-striped">
+
+                    <thead>
+
+                        <tr>
+                            <th>[[#{postre.nombre}]]</th>
+                            <th>[[#{postre.categoria}]]</th>
+                            <th>[[#{postre.precio}]]</th>
+                            <th>[[#{postre.existencias}]]</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr th:each="fila : ${filas}">
+
+                            <td th:text="${fila.nombre}"></td>
+                            <td th:text="${fila.categoriaPostre.nombre}"></td>
+                            <td th:text="${fila.precio}"></td>
+                            <td th:text="${fila.existencias}"></td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <section th:fragment="reporte" class="card">
+
+            <div class="card-header bg-danger-subtle">
+                <h1 class="h4 mb-0">[[#{consultas.sql}]]</h1>
+            </div>
+
+            <div class="card-body">
+
+                <form th:action="@{/consultas/reporte}"
+                      method="get" class="mb-3">
+
+                    <button class="btn btn-danger" type="submit">
+                        [[#{accion.buscar}]]
+                    </button>
+
+                </form>
+
+                <p th:if="${ventas.isEmpty()}">[[#{lista.vacia}]]</p>
+
+                <div class="table-responsive"
+                     th:unless="${ventas.isEmpty()}">
+
+                    <table class="table table-striped">
+
+                        <thead>
+
+                            <tr>
+                                <th>[[#{postre.nombre}]]</th>
+                                <th>[[#{consultas.unidades}]]</th>
+                                <th>[[#{consultas.monto}]]</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <tr th:each="fila : ${ventas}">
+
+                                <td th:text="${fila[0]}"></td>
+                                <td th:text="${fila[1]}"></td>
+                                <td th:text="${fila[2]}"></td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </body>
+
+</html>

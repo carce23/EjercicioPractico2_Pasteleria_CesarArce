@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+    <body>
+
+        <section th:fragment="agregar" class="mb-3">
+
+            <button class="btn btn-danger" type="button"
+                    data-bs-toggle="modal" data-bs-target="#agregarRegistro">
+                [[#{categoria.agregar}]]
+            </button>
+
+            <div class="modal fade" id="agregarRegistro" tabindex="-1"
+                 aria-labelledby="tituloAgregar"
+                 th:attr="data-abrir=${abrirAgregar == true}">
+
+                <div class="modal-dialog">
+                    <div class="modal-content">
+
+                        <div class="modal-header">
+
+                            <h2 class="modal-title fs-5" id="tituloAgregar">
+                                [[#{categoria.agregar}]]
+                            </h2>
+
+                            <button type="button" class="btn-close"
+                                    data-bs-dismiss="modal"
+                                    th:aria-label="#{accion.cerrar}"></button>
+
+                        </div>
+
+                        <form method="post" th:action="@{/categorias/guardar}"
+                              th:object="${categoria}">
+
+                            <div class="modal-body">
+                                <div th:replace="~{categoria/fragmentos :: campos}"></div>
+                            </div>
+
+                            <div class="modal-footer">
+
+                                <button class="btn btn-secondary" type="button"
+                                        data-bs-dismiss="modal">
+                                    [[#{accion.cerrar}]]
+                                </button>
+
+                                <button class="btn btn-danger" type="submit">
+                                    [[#{accion.guardar}]]
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <section th:fragment="listado">
+
+            <div class="card shadow-sm">
+
+                <div class="card-header bg-danger-subtle">
+                    <h1 class="h4 mb-0">[[#{categoria.listado}]]</h1>
+                </div>
+
+                <div class="card-body">
+
+                    <p th:if="${categorias.isEmpty()}">[[#{lista.vacia}]]</p>
+
+                    <div class="table-responsive"
+                         th:unless="${categorias.isEmpty()}">
+
+                        <table class="table table-striped align-middle">
+
+                            <thead>
+                                <tr>
+                                    <th>[[#{categoria.nombre}]]</th>
+                                    <th>[[#{categoria.descripcion}]]</th>
+                                    <th>[[#{categoria.activo}]]</th>
+                                    <th>[[#{accion.opciones}]]</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <tr th:each="fila : ${categorias}">
+
+                                    <td th:text="${fila.nombre}"></td>
+                                    <td th:text="${fila.descripcion}"></td>
+                                    <td th:text="${fila.activo} ? #{texto.si} : #{texto.no}"></td>
+
+                                    <td>
+
+                                        <a class="btn btn-outline-primary btn-sm"
+                                           th:href="@{/categorias/modificar/{id}(id=${fila.idCategoria})}">
+                                            [[#{accion.actualizar}]]
+                                        </a>
+
+                                        <button type="button"
+                                                class="btn btn-outline-danger btn-sm"
+                                                data-bs-toggle="modal"
+                                                data-bs-target="#confirmarEliminacion"
+                                                th:data-bs-id="${fila.idCategoria}"
+                                                th:data-bs-nombre="${fila.nombre}">
+                                            [[#{accion.eliminar}]]
+                                        </button>
+
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+                        </table>
+
+                    </div>
+
+                    <p class="mb-0">
+                        [[#{categoria.total}]]:
+                        <strong th:text="${totalCategorias}"></strong>
+                    </p>
+
+                </div>
+            </div>
+
+        </section>
+
+        <section th:fragment="editar">
+
+            <div class="card mx-auto">
+
+                <div class="card-header bg-danger-subtle">
+                    <h1 class="h4 mb-0">[[#{accion.actualizar}]]</h1>
+                </div>
+
+                <div class="card-body">
+
+                    <form th:action="@{/categorias/guardar}"
+                          th:object="${categoria}" method="post">
+
+                        <div th:replace="~{categoria/fragmentos :: campos}"></div>
+
+                        <a class="btn btn-secondary"
+                           th:href="@{/categorias/listado}">
+                            [[#{accion.regresar}]]
+                        </a>
+
+                        <button class="btn btn-danger" type="submit">
+                            [[#{accion.guardar}]]
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section th:fragment="confirmarEliminar">
+
+            <div class="modal fade" id="confirmarEliminacion"
+                 tabindex="-1" aria-labelledby="tituloEliminar">
+
+                <div class="modal-dialog">
+                    <div class="modal-content">
+
+                        <div class="modal-header">
+
+                            <h2 class="modal-title fs-5" id="tituloEliminar">
+                                [[#{accion.confirmar}]]
+                            </h2>
+
+                            <button type="button" class="btn-close"
+                                    data-bs-dismiss="modal"
+                                    th:aria-label="#{accion.cerrar}"></button>
+
+                        </div>
+
+                        <form th:action="@{/categorias/eliminar}" method="post">
+
+                            <input type="hidden" name="idCategoria"
+                                   id="registroEliminar">
+
+                            <div class="modal-body">
+
+                                <p>
+                                    [[#{accion.confirmar.texto1}]]
+                                    <strong id="nombreEliminar"></strong>?
+                                </p>
+
+                                <p>[[#{accion.confirmar.texto2}]]</p>
+
+                            </div>
+
+                            <div class="modal-footer">
+
+                                <button type="button" class="btn btn-secondary"
+                                        data-bs-dismiss="modal">
+                                    [[#{accion.cerrar}]]
+                                </button>
+
+                                <button type="submit" class="btn btn-danger">
+                                    [[#{accion.eliminar}]]
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <div th:fragment="campos">
+
+            <input type="hidden" th:field="*{idCategoria}">
+
+            <div th:if="${#fields.hasAnyErrors()}" class="alert alert-danger">
+                <p class="mb-0" th:each="detalle : ${#fields.allErrors()}"
+                   th:text="${detalle}"></p>
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label" for="nombre">
+                    [[#{categoria.nombre}]]
+                </label>
+
+                <input class="form-control" th:field="*{nombre}"
+                       maxlength="40" required>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label" for="descripcion">
+                    [[#{categoria.descripcion}]]
+                </label>
+
+                <textarea class="form-control"
+                          th:field="*{descripcion}" maxlength="150"></textarea>
+
+            </div>
+
+            <div class="form-check mb-3">
+
+                <input class="form-check-input" type="checkbox"
+                       th:field="*{activo}">
+
+                <label class="form-check-label" for="activo1">
+                    [[#{categoria.activo}]]
+                </label>
+
+            </div>
+
+        </div>
+
+    </body>
+
+</html>

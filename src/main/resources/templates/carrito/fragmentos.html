@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+    <body>
+
+        <section th:fragment="listado">
+
+            <h1 class="mb-3">[[#{carrito.titulo}]]</h1>
+
+            <div th:if="${carritoItems.isEmpty()}"
+                 class="alert alert-info">
+                [[#{carrito.no_mostrar}]]
+            </div>
+
+            <div class="table-responsive"
+                 th:unless="${carritoItems.isEmpty()}">
+
+                <table class="table table-striped align-middle">
+
+                    <thead>
+
+                        <tr>
+                            <th>[[#{postre.nombre}]]</th>
+                            <th>[[#{postre.precio}]]</th>
+                            <th>[[#{carrito.cantidad}]]</th>
+                            <th>[[#{carrito.subtotal}]]</th>
+                            <th>[[#{accion.opciones}]]</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr th:each="item : ${carritoItems}">
+
+                            <td th:text="${item.postre.nombre}"></td>
+
+                            <td th:text="${item.precioHistorico}"></td>
+
+                            <td>
+
+                                <form class="d-flex gap-2" method="post"
+                                      th:action="@{/carrito/actualizar}">
+
+                                    <input type="hidden" name="idPostre"
+                                           th:value="${item.postre.idPostre}">
+
+                                    <input type="number" class="form-control w-auto"
+                                           name="cantidad" min="1"
+                                           th:value="${item.cantidad}"
+                                           th:aria-label="#{carrito.cantidad}"
+                                           required>
+
+                                    <button class="btn btn-outline-primary btn-sm"
+                                            type="submit">
+                                        [[#{accion.actualizar}]]
+                                    </button>
+
+                                </form>
+
+                            </td>
+
+                            <td th:text="${item.subtotal}"></td>
+
+                            <td>
+
+                                <form th:action="@{/carrito/eliminar}" method="post">
+
+                                    <input type="hidden" name="idPostre"
+                                           th:value="${item.postre.idPostre}">
+
+                                    <button class="btn btn-outline-danger btn-sm"
+                                            type="submit">
+                                        [[#{accion.eliminar}]]
+                                    </button>
+
+                                </form>
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <a class="btn btn-outline-danger"
+               th:href="@{/postres/catalogo}">
+                [[#{carrito.seguirComprando}]]
+            </a>
+
+        </section>
+
+        <section th:fragment="resumen"
+                 th:unless="${carritoItems.isEmpty()}"
+                 class="card mt-4">
+
+            <div class="card-header bg-danger-subtle">
+
+                <h2 class="h5 mb-0">[[#{carrito.resumen}]]</h2>
+
+            </div>
+
+            <div class="card-body">
+
+                <dl class="row mb-3">
+
+                    <dt class="col-6">[[#{carrito.subtotal}]]</dt>
+                    <dd class="col-6">
+                        ₡ <span th:text="${subtotal}"></span>
+                    </dd>
+
+                    <dt class="col-6">[[#{carrito.impuesto}]]</dt>
+                    <dd class="col-6">
+                        ₡ <span th:text="${impuesto}"></span>
+                    </dd>
+
+                    <dt class="col-6">[[#{carrito.envio}]]</dt>
+                    <dd class="col-6">
+                        ₡ <span th:text="${envio}"></span>
+                    </dd>
+
+                    <dt class="col-6">[[#{carrito.total}]]</dt>
+                    <dd class="col-6 fw-bold">
+                        ₡ <span th:text="${total}"></span>
+                    </dd>
+
+                </dl>
+
+                <form th:action="@{/carrito/confirmar}" method="post">
+
+                    <button class="btn btn-danger" type="submit">
+                        [[#{carrito.confirmar}]]
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </body>
+
+</html>

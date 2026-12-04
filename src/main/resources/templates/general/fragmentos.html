@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+    <head th:fragment="head">
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>[[#{aplicacion.titulo}]]</title>
+
+        <link rel="stylesheet"
+              th:href="@{/webjars/bootstrap/css/bootstrap.min.css}">
+
+        <script th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}" defer></script>
+        <script th:src="@{/js/rutinas.js}" defer></script>
+    </head>
+
+    <body>
+
+        <header th:fragment="header" class="bg-danger-subtle border-bottom">
+
+            <nav class="navbar navbar-expand-lg" th:fragment="navbar">
+
+                <div class="container">
+
+                    <a class="navbar-brand fw-bold text-danger-emphasis"
+                       th:href="@{/}">
+                        [[#{aplicacion.titulo}]]
+                    </a>
+
+                    <button class="navbar-toggler" type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#menuPrincipal"
+                            aria-controls="menuPrincipal"
+                            aria-expanded="false"
+                            th:aria-label="#{plantilla.menu}">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+
+                    <div class="collapse navbar-collapse" id="menuPrincipal">
+
+                        <ul class="navbar-nav me-auto">
+
+                            <li class="nav-item">
+                                <a class="nav-link" th:href="@{/}">
+                                    [[#{plantilla.inicio}]]
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" th:href="@{/postres/catalogo}">
+                                    [[#{plantilla.catalogo}]]
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" th:href="@{/consultas/postres}">
+                                    [[#{plantilla.consultas}]]
+                                </a>
+                            </li>
+
+                            <li class="nav-item dropdown"
+                                sec:authorize="hasRole('ADMIN')">
+
+                                <a class="nav-link dropdown-toggle"
+                                   href="#" role="button"
+                                   data-bs-toggle="dropdown"
+                                   aria-expanded="false">
+                                    [[#{plantilla.admin}]]
+                                </a>
+
+                                <ul class="dropdown-menu">
+
+                                    <li>
+                                        <a class="dropdown-item"
+                                           th:href="@{/categorias/listado}">
+                                            [[#{plantilla.categorias}]]
+                                        </a>
+                                    </li>
+
+                                    <li>
+                                        <a class="dropdown-item"
+                                           th:href="@{/postres/listado}">
+                                            [[#{plantilla.postres}]]
+                                        </a>
+                                    </li>
+
+                                    <li>
+                                        <a class="dropdown-item"
+                                           th:href="@{/usuarios/listado}">
+                                            [[#{plantilla.usuarios}]]
+                                        </a>
+                                    </li>
+
+                                    <li>
+                                        <a class="dropdown-item"
+                                           th:href="@{/consultas/reporte}">
+                                            [[#{plantilla.reportes}]]
+                                        </a>
+                                    </li>
+
+                                </ul>
+                            </li>
+
+                            <li class="nav-item"
+                                sec:authorize="hasRole('CLIENTE')">
+
+                                <a class="nav-link"
+                                   th:href="@{/carrito/listado}">
+                                    [[#{carrito.verCarrito}]]
+                                </a>
+                            </li>
+
+                            <li class="nav-item"
+                                sec:authorize="hasRole('CLIENTE')">
+
+                                <a class="nav-link"
+                                   th:href="@{/pedidos/mis-pedidos}">
+                                    [[#{plantilla.pedidos}]]
+                                </a>
+                            </li>
+                        </ul>
+
+                        <div class="d-flex align-items-center gap-2">
+
+                            <a class="btn btn-outline-danger"
+                               sec:authorize="isAnonymous()"
+                               th:href="@{/login}">
+                                [[#{login.login}]]
+                            </a>
+
+                            <a class="btn btn-danger"
+                               sec:authorize="isAnonymous()"
+                               th:href="@{/registro/nuevo}">
+                                [[#{accion.registrar}]]
+                            </a>
+
+                            <span sec:authorize="isAuthenticated()"
+                                  sec:authentication="name"></span>
+
+                            <form sec:authorize="isAuthenticated()"
+                                  th:action="@{/logout}" method="post">
+
+                                <button class="btn btn-outline-danger"
+                                        type="submit">
+                                    [[#{accion.salir}]]
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <footer th:fragment="footer"
+                class="bg-danger-subtle p-3 mt-4 text-center text-danger-emphasis">
+
+            <p class="mb-0">[[#{plantilla.derechos}]]</p>
+
+        </footer>
+
+        <section th:fragment="mostrarToast"
+                 class="toast-container position-fixed bottom-0 end-0 p-3">
+
+            <div th:if="${todoOk != null}" class="toast show"
+                 role="status" aria-live="polite">
+
+                <div class="toast-header bg-success-subtle">
+
+                    <strong class="me-auto">[[#{atencion}]]</strong>
+
+                    <button type="button" class="btn-close"
+                            data-bs-dismiss="toast"
+                            th:aria-label="#{accion.cerrar}"></button>
+                </div>
+
+                <div class="toast-body" th:text="${todoOk}"></div>
+
+            </div>
+
+            <div th:if="${error != null}" class="toast show"
+                 role="alert" aria-live="assertive">
+
+                <div class="toast-header bg-danger-subtle">
+
+                    <strong class="me-auto">[[#{error}]]</strong>
+
+                    <button type="button" class="btn-close"
+                            data-bs-dismiss="toast"
+                            th:aria-label="#{accion.cerrar}"></button>
+
+                </div>
+
+                <div class="toast-body" th:text="${error}"></div>
+
+            </div>
+
+        </section>
+
+    </body>
+
+</html>

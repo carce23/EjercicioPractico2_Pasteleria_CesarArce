@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+    <head th:replace="~{general/fragmentos :: head}"></head>
+
+    <body>
+
+        <header th:replace="~{general/fragmentos :: header}"></header>
+
+        <main class="container py-4">
+
+            <section class="alert alert-warning">
+
+                <h1>[[#{e403.titulo}]]</h1>
+
+                <p>[[#{e403.texto}]]</p>
+
+                <a class="btn btn-outline-dark" th:href="@{/}">
+                    [[#{accion.regresar}]]
+                </a>
+
+            </section>
+
+        </main>
+
+        <section th:replace="~{general/fragmentos :: mostrarToast}"></section>
+
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+
+    </body>
+
+</html>

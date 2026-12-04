@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+    <head th:replace="~{general/fragmentos :: head}"></head>
+
+    <body>
+
+        <header th:replace="~{general/fragmentos :: header}"></header>
+
+        <main class="container py-4">
+
+            <section class="row align-items-center g-4 mb-5 bg-danger-subtle rounded-3 p-4">
+
+                <div class="col-lg-6">
+
+                    <h1 class="display-5 fw-bold text-danger-emphasis">
+                        [[#{aplicacion.titulo}]]
+                    </h1>
+
+                    <p class="lead">[[#{index.bienvenida}]]</p>
+
+                    <a class="btn btn-danger"
+                       th:href="@{/postres/catalogo}">
+                        [[#{plantilla.catalogo}]]
+                    </a>
+
+                </div>
+
+                <div class="col-lg-6">
+
+                    <img class="img-fluid rounded"
+                         th:src="@{/img/promocion.jpg}"
+                         th:alt="#{index.promocion}">
+
+                </div>
+
+            </section>
+
+            <section class="row g-4 mb-5">
+
+                <div class="col-md-6">
+
+                    <div class="card h-100">
+
+                        <img class="card-img-top"
+                             th:src="@{/img/especialidades.jpg}"
+                             th:alt="#{index.especialidades}">
+
+                        <div class="card-body">
+
+                            <h2 class="h4">[[#{index.especialidades}]]</h2>
+
+                            <p>[[#{index.especialidades.detalle}]]</p>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+
+                    <div class="card h-100 border-danger-subtle">
+
+                        <div class="card-body">
+
+                            <h2 class="h4">[[#{index.promocion}]]</h2>
+
+                            <p>[[#{index.promocion.detalle}]]</p>
+
+                            <h3 class="h5">[[#{index.horario}]]</h3>
+
+                            <p>[[#{index.horario.detalle}]]</p>
+
+                            <h3 class="h5">[[#{index.ubicacion}]]</h3>
+
+                            <p>[[#{index.ubicacion.detalle}]]</p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section>
+
+                <h2 class="h4">[[#{index.instalaciones}]]</h2>
+
+                <div class="ratio ratio-16x9">
+
+                    <iframe th:src="@{/img/pasteleria.jpg}"
+                            th:title="#{index.instalaciones}"
+                            loading="lazy">
+                    </iframe>
+
+                </div>
+
+            </section>
+
+        </main>
+
+        <section th:replace="~{general/fragmentos :: mostrarToast}"></section>
+
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+
+    </body>
+
+</html>
